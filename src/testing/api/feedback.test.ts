@@ -46,7 +46,7 @@ describe("/api/feedback", () => {
   it("should reject non-POST requests with 405", async () => {
     process.env.FORM_CARRY_TOKEN = "test-token";
     jest.resetModules();
-    const { default: handler } = await import("./feedback");
+    const { default: handler } = await import("@/pages/api/feedback");
 
     const { req, res } = createMockReqRes({ method: "GET" });
     await handler(req, res);
@@ -58,7 +58,7 @@ describe("/api/feedback", () => {
   it("should return 500 when FORM_CARRY_TOKEN is not configured", async () => {
     delete process.env.FORM_CARRY_TOKEN;
     jest.resetModules();
-    const { default: handler } = await import("./feedback");
+    const { default: handler } = await import("@/pages/api/feedback");
 
     const { req, res } = createMockReqRes();
     await handler(req, res);
@@ -70,7 +70,7 @@ describe("/api/feedback", () => {
   it("should forward to FormCarry and return success on 200", async () => {
     process.env.FORM_CARRY_TOKEN = "test-token";
     jest.resetModules();
-    const { default: handler } = await import("./feedback");
+    const { default: handler } = await import("@/pages/api/feedback");
 
     const mockFetch = jest.fn<typeof global.fetch>().mockResolvedValue({
       status: 200,
@@ -92,7 +92,7 @@ describe("/api/feedback", () => {
   it("should return upstream error status on non-200 FormCarry response", async () => {
     process.env.FORM_CARRY_TOKEN = "test-token";
     jest.resetModules();
-    const { default: handler } = await import("./feedback");
+    const { default: handler } = await import("@/pages/api/feedback");
 
     global.fetch = jest.fn<typeof global.fetch>().mockResolvedValue({
       status: 429,
